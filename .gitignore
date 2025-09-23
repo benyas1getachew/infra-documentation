@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+crash.log
+
+# LocalStack
+localstack-data/
+volume/
+
+# Logs
+logs/
+*.log
+
+# Docker
+.docker/
+
+# Generated docs
+docs/site/
+docs/_build/
+
+# Monitoring data
+grafana-data/
+prometheus-data/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Internal plans
+.plans/
