@@ -1,0 +1,12 @@
+services:
+  localstack:
+    image: localstack/localstack:4.0
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=ec2,ecs,s3,dynamodb,ecr,rds,iam,cloudwatch,logs,sns,kafka,kinesis,elbv2,sts,ssm
+      - DEBUG=0
+      - PERSISTENCE=0
+    volumes:
+      - "./volume:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
