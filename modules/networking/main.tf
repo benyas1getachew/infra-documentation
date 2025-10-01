@@ -3,9 +3,10 @@
 
 locals {
   name = "dataplatform-${var.environment}"
-  # carve /20s out of the vpc cidr, public first then private
+  # carve /20s out of the vpc cidr, public first then private.
+  # private has to start past the public block or the cidrs collide
   public_cidrs  = [for i, _ in var.azs : cidrsubnet(var.vpc_cidr, 4, i)]
-  private_cidrs = [for i, _ in var.azs : cidrsubnet(var.vpc_cidr, 4, i)]
+  private_cidrs = [for i, _ in var.azs : cidrsubnet(var.vpc_cidr, 4, i + length(var.azs))]
 }
 
 resource "aws_vpc" "this" {
