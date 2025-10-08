@@ -28,8 +28,13 @@ resource "aws_iam_role" "task" {
 
 data "aws_iam_policy_document" "task" {
   statement {
-    sid     = "ReadDataLake"
-    actions = ["s3:GetObject", "s3:ListBucket"]
+    sid = "DataLakeAccess"
+    actions = [
+      "s3:GetObject",
+      "s3:ListBucket",
+      "s3:PutObject",
+      "s3:DeleteObject",
+    ]
     resources = [
       var.data_bucket_arn,
       "${var.data_bucket_arn}/*",
