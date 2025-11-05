@@ -1,18 +1,25 @@
-# first pass: kinesis. simpler to stand up than msk and localstack supports it.
-# not totally sure this is the right call - the rest of the platform assumes kafka
-# topics, so consumers would need rewriting. revisit.
+# msk (managed kafka). switched off kinesis - the producers and stream processors
+# across the platform all speak kafka, so kinesis meant rewriting all of them.
 
 locals {
   name = "dataplatform-${var.environment}"
 }
 
-resource "aws_kinesis_stream" "events" {
-  name             = "${local.name}-events"
-  shard_count      = var.shard_count
-  retention_period = 24
+resource "aws_msk_cluster" "this" {
+  cluster_name           = "${local.name}-kafka"
+  kafka_version          = "3.6.0"
+  number_of_broker_nodes = var.broker_count
 
-  stream_mode_details {
-    stream_mode = "PROVISIONED"
+  broker_node_group_info {
+    instance_type   = var.broker_instance_type
+    client_subnets  = var.subnet_ids
+    security_groups = [var.security_group_id]
+
+    storage_info {
+      ebs_storage_info {
+        volume_size = var.broker_volume_size
+      }
+    }
   }
 
   tags = var.tags

@@ -1,22 +1,5 @@
-# wip - stream consumer service. runs on ecs, pulls from the kinesis stream.
-# still need to: add the iam policy for kinesis:GetRecords, sort out the
-# consumer image, and double check the subnets are actually the private ones.
+# stream consumer service. runs on ecs, reads from kafka.
 # TODO consumer iam + checkpoint table
-
-variable "subnet_ids" {
-  type    = list(string)
-  default = []
-}
-
-variable "security_group_id" {
-  type    = string
-  default = ""
-}
-
-variable "cluster_arn" {
-  type    = string
-  default = ""
-}
 
 resource "aws_ecs_task_definition" "consumer" {
   family                   = "${local.name}-consumer"
@@ -30,7 +13,7 @@ resource "aws_ecs_task_definition" "consumer" {
     image     = "placeholder/stream-consumer:latest" # TODO real image
     essential = true
     environment = [
-      { name = "STREAM_NAME", value = aws_kinesis_stream.events.name },
+      { name = "KAFKA_BOOTSTRAP", value = aws_msk_cluster.this.bootstrap_brokers },
     ]
   }])
 
