@@ -22,5 +22,10 @@ resource "aws_msk_cluster" "this" {
     }
   }
 
+  configuration_info {
+    arn      = aws_msk_configuration.this.arn
+    revision = aws_msk_configuration.this.latest_revision
+  }
+
   tags = var.tags
 }
