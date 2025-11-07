@@ -1,7 +1,6 @@
 locals {
-  name = "dataplatform-${var.environment}"
-  # TODO point these at the sns topic once it exists
-  alarm_actions = []
+  name          = "dataplatform-${var.environment}"
+  alarm_actions = [aws_sns_topic.alerts.arn]
 }
 
 # airflow tasks failing shows up as ecs tasks dying repeatedly. crude but works.
