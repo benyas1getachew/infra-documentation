@@ -1,5 +1,6 @@
-# grafana + prometheus as ecs services. grafana scrapes prometheus, and prometheus
-# scrapes grafana's own metrics endpoint, so the two sgs reference each other.
+# grafana + prometheus as ecs services. they need to reach each other, but putting
+# the cross-references inline made the two sgs depend on each other and terraform
+# couldn't build the graph. split the cross rules out into standalone resources.
 
 resource "aws_security_group" "grafana" {
   name_prefix = "${local.name}-grafana-"
@@ -11,14 +12,6 @@ resource "aws_security_group" "grafana" {
     to_port     = 3000
     protocol    = "tcp"
     cidr_blocks = ["10.0.0.0/16"]
-  }
-
-  # let prometheus reach grafana metrics
-  ingress {
-    from_port       = 3000
-    to_port         = 3000
-    protocol        = "tcp"
-    security_groups = [aws_security_group.prometheus.id]
   }
 
   egress {
@@ -36,14 +29,6 @@ resource "aws_security_group" "prometheus" {
   vpc_id      = var.vpc_id
   description = "prometheus"
 
-  # grafana queries prometheus
-  ingress {
-    from_port       = 9090
-    to_port         = 9090
-    protocol        = "tcp"
-    security_groups = [aws_security_group.grafana.id]
-  }
-
   egress {
     from_port   = 0
     to_port     = 0
@@ -52,6 +37,26 @@ resource "aws_security_group" "prometheus" {
   }
 
   tags = var.tags
+}
+
+# grafana queries prometheus
+resource "aws_security_group_rule" "grafana_to_prometheus" {
+  type                     = "ingress"
+  from_port                = 9090
+  to_port                  = 9090
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.prometheus.id
+  source_security_group_id = aws_security_group.grafana.id
+}
+
+# prometheus scrapes grafana metrics
+resource "aws_security_group_rule" "prometheus_to_grafana" {
+  type                     = "ingress"
+  from_port                = 3000
+  to_port                  = 3000
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.grafana.id
+  source_security_group_id = aws_security_group.prometheus.id
 }
 
 resource "aws_ecs_task_definition" "grafana" {
