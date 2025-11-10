@@ -36,6 +36,39 @@ def check_vpc():
     return len(subnets) >= 2
 
 
+def check_compute():
+    clusters = client("ecs").list_clusters()["clusterArns"]
+    log.info("ecs clusters: %s", clusters)
+    return bool(clusters)
+
+
+def check_storage():
+    buckets = [b["Name"] for b in client("s3").list_buckets()["Buckets"]]
+    log.info("buckets: %s", buckets)
+    # raw/processed/airflow-logs should all be there
+    return sum("dataplatform" in b for b in buckets) >= 3
+
+
+CHECKS = {
+    "networking": check_vpc,
+    "compute": check_compute,
+    "storage": check_storage,
+}
+
+
+def main():
+    results = {}
+    for name, fn in CHECKS.items():
+        try:
+            results[name] = fn()
+        except Exception as e:
+            log.error("%s check blew up: %s", name, e)
+            results[name] = False
+
+    for name, ok in results.items():
+        print(f"{'OK ' if ok else 'FAIL'} {name}")
+    return all(results.values())
+
+
 if __name__ == "__main__":
-    ok = check_vpc()
-    sys.exit(0 if ok else 1)
+    sys.exit(0 if main() else 1)
