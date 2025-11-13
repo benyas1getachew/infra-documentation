@@ -1,12 +1,3 @@
-locals {
-  tags = {
-    project     = "data-platform"
-    environment = "prod"
-    managed_by  = "terraform"
-    cost_center = "data-eng"
-  }
-}
-
 module "platform" {
   source = "../../modules/platform"
 
@@ -36,5 +27,5 @@ module "platform" {
   }
 
   db_password = var.db_password
-  tags        = local.tags
+  tags        = local.common_tags
 }
