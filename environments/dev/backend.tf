@@ -1,8 +1,12 @@
-# keeping state local for now. the s3 bucket + dynamodb lock table that
-# would hold remote state are created by this same config, so on a clean
-# apply there's nothing to point a backend at yet. chicken and egg.
+# remote state in s3, locking via dynamodb. the bucket + lock table get
+# bootstrapped on a first local apply, then `terraform init -migrate-state`
+# moves state here. lock table name matches the one storage module makes.
 terraform {
-  backend "local" {
-    path = "terraform.tfstate"
+  backend "s3" {
+    bucket         = "dataplatform-dev-tfstate"
+    key            = "dev/terraform.tfstate"
+    region         = "us-east-1"
+    dynamodb_table = "dataplatform-dev-tf-lock"
+    encrypt        = true
   }
 }
