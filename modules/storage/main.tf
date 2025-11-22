@@ -1,3 +1,5 @@
+# tf lock table moved to bootstrap/ - used to live in state.tf here, but it
+# can't be in the same state it locks, so it got pulled out
 locals {
   prefix = "dataplatform-${var.environment}"
   buckets = {
