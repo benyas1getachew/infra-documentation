@@ -1,0 +1,58 @@
+{
+  "title": "platform overview",
+  "schemaVersion": 39,
+  "timezone": "browser",
+  "time": { "from": "now-6h", "to": "now" },
+  "templating": {
+    "list": [
+      {
+        "name": "env",
+        "type": "constant",
+        "query": "${env}",
+        "current": { "text": "${env}", "value": "${env}" }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "running ecs tasks",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "namespace": "AWS/ECS",
+          "metricName": "TaskCount",
+          "statistic": "Average",
+          "dimensions": { "ClusterName": "${cluster}" }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "alb 5xx",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "namespace": "AWS/ApplicationELB",
+          "metricName": "HTTPCode_Target_5XX_Count",
+          "statistic": "Sum"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "rds cpu",
+      "type": "gauge",
+      "gridPos": { "h": 8, "w": 6, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "namespace": "AWS/RDS",
+          "metricName": "CPUUtilization",
+          "statistic": "Average"
+        }
+      ]
+    }
+  ]
+}

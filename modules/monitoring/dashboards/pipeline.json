@@ -1,0 +1,35 @@
+{
+  "title": "pipeline health",
+  "schemaVersion": 39,
+  "timezone": "browser",
+  "time": { "from": "now-24h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "airflow task failures",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "namespace": "AWS/ECS",
+          "metricName": "TaskCount",
+          "statistic": "Minimum",
+          "dimensions": { "ClusterName": "${cluster}", "ServiceName": "${cluster}-airflow" }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "kafka consumer lag",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 16, "x": 8, "y": 0 },
+      "targets": [
+        {
+          "namespace": "AWS/Kafka",
+          "metricName": "MaxOffsetLag",
+          "statistic": "Maximum"
+        }
+      ]
+    }
+  ]
+}
