@@ -1,0 +1,53 @@
+{
+  "title": "infra / ecs + rds",
+  "schemaVersion": 39,
+  "time": { "from": "now-12h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "ecs cpu by service",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "namespace": "AWS/ECS",
+          "metricName": "CPUUtilization",
+          "statistic": "Average",
+          "dimensions": { "ClusterName": "${cluster}" }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "ecs memory by service",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "namespace": "AWS/ECS",
+          "metricName": "MemoryUtilization",
+          "statistic": "Average",
+          "dimensions": { "ClusterName": "${cluster}" }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "rds free storage",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        { "namespace": "AWS/RDS", "metricName": "FreeStorageSpace", "statistic": "Minimum" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "rds connections",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        { "namespace": "AWS/RDS", "metricName": "DatabaseConnections", "statistic": "Average" }
+      ]
+    }
+  ]
+}

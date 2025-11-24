@@ -1,0 +1,21 @@
+{
+  "title": "estimated cost",
+  "schemaVersion": 39,
+  "time": { "from": "now-30d", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "estimated charges (usd)",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "namespace": "AWS/Billing",
+          "metricName": "EstimatedCharges",
+          "statistic": "Maximum",
+          "dimensions": { "Currency": "USD" }
+        }
+      ]
+    }
+  ]
+}

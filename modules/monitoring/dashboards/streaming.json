@@ -1,0 +1,34 @@
+{
+  "title": "streaming / kafka",
+  "schemaVersion": 39,
+  "time": { "from": "now-3h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "max offset lag",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        { "namespace": "AWS/Kafka", "metricName": "MaxOffsetLag", "statistic": "Maximum" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "bytes in per sec",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        { "namespace": "AWS/Kafka", "metricName": "BytesInPerSec", "statistic": "Average" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "active controllers",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 8 },
+      "targets": [
+        { "namespace": "AWS/Kafka", "metricName": "ActiveControllerCount", "statistic": "Sum" }
+      ]
+    }
+  ]
+}

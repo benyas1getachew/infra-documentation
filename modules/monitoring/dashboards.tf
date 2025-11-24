@@ -16,3 +16,28 @@ resource "aws_ssm_parameter" "pipeline_dashboard" {
   value = templatefile("${path.module}/dashboards/pipeline.json", { cluster = local.name })
   tags  = var.tags
 }
+
+resource "aws_ssm_parameter" "streaming_dashboard" {
+  name  = "/dataplatform/${var.environment}/grafana/dashboards/streaming"
+  type  = "String"
+  tier  = "Advanced"
+  value = templatefile("${path.module}/dashboards/streaming.json", {})
+  tags  = var.tags
+}
+
+resource "aws_ssm_parameter" "infra_dashboard" {
+  name  = "/dataplatform/${var.environment}/grafana/dashboards/infra"
+  type  = "String"
+  tier  = "Advanced"
+  value = templatefile("${path.module}/dashboards/infra.json", { cluster = local.name })
+  tags  = var.tags
+}
+
+# no templating in this one, billing metrics aren't per-cluster
+resource "aws_ssm_parameter" "cost_dashboard" {
+  name  = "/dataplatform/${var.environment}/grafana/dashboards/cost"
+  type  = "String"
+  tier  = "Advanced"
+  value = file("${path.module}/dashboards/cost.json")
+  tags  = var.tags
+}
