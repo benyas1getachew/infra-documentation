@@ -1,0 +1,32 @@
+site_name: data platform infra
+site_description: terraform for the data platform - modules, environments, runbook
+
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: teal
+  features:
+    - navigation.sections
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight
+  - toc:
+      permalink: true
+
+nav:
+  - home: index.md
+  - architecture: architecture.md
+  - runbook: runbook.md
+  - cost: cost.md
+  - decisions:
+      - localstack: adr/0001-localstack-for-local-testing.md
+      - kafka over kinesis: adr/0002-kafka-over-kinesis.md
+      - state bootstrap: adr/0003-bootstrap-for-remote-state.md
