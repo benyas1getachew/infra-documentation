@@ -54,15 +54,15 @@ PRs and a weekly drift check.
 ```mermaid
 flowchart LR
     pr[open pr] --> checks[fmt + validate + plan]
-    checks --> comment[plan posted as PR comment (truncated >64k handled)]
+    checks --> comment["plan posted as PR comment (truncated >64k handled)"]
     checks --> guard{plan destroys?}
     guard -->|yes| block[blocked unless allow-destroy label]
     guard -->|no| merge[merge to main]
     merge --> dev[apply dev]
-    dev --> prod[manual dispatch -> apply prod]
+    dev --> prod[manual dispatch then apply prod]
 ```
 
 ## docs
 
-Architecture diagrams, ADRs, the runbook and cost notes are under `docs/`, and the
-whole thing builds as an MkDocs site (`mkdocs serve`).
+Architecture diagrams, ADRs, the runbook and cost notes live under `docs/` and build
+as an MkDocs site - `pip install -r requirements-docs.txt && mkdocs serve`.
