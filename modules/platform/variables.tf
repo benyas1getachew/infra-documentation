@@ -33,8 +33,9 @@ variable "db_instance_class" {
 }
 
 variable "db_password" {
-  type      = string
-  sensitive = true
+  description = "rds master password, comes from TF_VAR_db_password"
+  type        = string
+  sensitive   = true
 }
 
 variable "kafka_broker_count" {
